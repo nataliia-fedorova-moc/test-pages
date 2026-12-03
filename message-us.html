@@ -3,45 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hard Rock Bet — Help</title>
+<title>Hard Rock Bet</title>
 <style>
-  :root { color-scheme: light; --ink:#14110f; --muted:#6c6762; --line:#e5e1dc; --accent:#3b1491; --accent-2:#5a22d6; }
+  :root { color-scheme: light; --brand:#4a1bb8; --ink:#1c1b1f; --muted:#8a8790; --line:#ececf0; }
   * { box-sizing: border-box; }
-  body { margin:0; font:17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
-         color:var(--ink); background:#fff; min-height:100vh; display:flex; flex-direction:column; }
-  header { background:linear-gradient(160deg,#2a0d6b,#4a1bb8); padding:34px 24px 26px; text-align:center; color:#fff; }
-  header img { width:112px; height:auto; border-radius:14px; display:block; margin:0 auto 14px; }
-  header h1 { margin:0; font-size:24px; font-weight:700; letter-spacing:.2px; }
-  header p { margin:6px 0 0; font-size:14px; opacity:.85; }
-  main { flex:1; padding:28px 22px 34px; max-width:480px; width:100%; margin:0 auto; }
-  h2 { font-size:20px; margin:0 0 8px; }
-  .lead { color:var(--muted); margin:0 0 24px; }
-  .card { border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 12px; background:#faf9f8; }
-  .card b { display:block; margin-bottom:2px; }
-  .card span { font-size:15px; color:var(--muted); }
-  a.message-us { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:26px;
-                 border-radius:14px; padding:16px; font-size:18px; font-weight:600; color:#fff;
-                 background:var(--accent-2); text-decoration:none; }
-  a.message-us:active { background:var(--accent); }
-  a.message-us svg { width:24px; height:24px; }
-  .note { margin-top:18px; font-size:13px; color:var(--muted); text-align:center; }
+  html, body { margin:0; height:100%; }
+  body { font:16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+         color:var(--ink); background:#fff; display:flex; flex-direction:column; }
+  .bar { background:var(--brand); color:#fff; padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;
+         display:flex; align-items:center; position:relative; }
+  .bar .back { font-size:30px; line-height:1; font-weight:300; width:24px; }
+  .bar .name { position:absolute; left:0; right:0; text-align:center; font-size:22px; font-weight:700;
+               letter-spacing:.3px; font-style:italic; pointer-events:none; }
+  main { flex:1; overflow:auto; padding:18px 18px 8px; }
+  .head { display:flex; gap:14px; align-items:flex-start; }
+  .head h1 { margin:0; font-size:24px; font-weight:600; }
+  .head .by { font-size:13px; color:#55525a; margin-top:4px; }
+  .head .status { font-size:20px; margin-top:6px; }
+  .avatar { margin-left:auto; width:84px; height:84px; border-radius:14px; flex:none;
+            background:linear-gradient(160deg,#2a0d6b,#5a22d6); color:#fff; display:flex;
+            align-items:center; justify-content:center; font-size:34px; font-weight:700; }
+  .blurb { font-size:12px; color:var(--muted); margin:6px 0 14px; max-width:220px; }
+  h2 { font-size:13px; font-weight:600; margin:14px 0 4px; }
+  .fine { font-size:11.5px; color:var(--muted); line-height:1.55; }
+  .stars { color:#f2b632; letter-spacing:2px; font-size:16px; }
+  .stars span { color:var(--muted); font-size:12px; letter-spacing:0; margin-left:8px; }
+  .dark { display:inline-block; margin-top:14px; background:#3a3a3c; color:#fff; font-size:13px;
+          font-weight:500; padding:9px 22px; border-radius:3px; }
+  .questions { border-top:1px solid var(--line); margin-top:16px; padding:14px 0 6px; text-align:center; }
+  .questions b { display:block; font-size:16px; }
+  .questions p { margin:4px auto 12px; font-size:14px; color:#3c3a40; max-width:280px; }
+  .questions a { display:inline-block; line-height:0; }
+  .questions img { height:44px; width:auto; }
+  nav { border-top:1px solid var(--line); display:flex; justify-content:space-around;
+        padding:8px 0 calc(env(safe-area-inset-bottom) + 8px); background:#fff; }
+  nav div { text-align:center; font-size:11px; color:var(--muted); }
+  nav div.on { color:var(--ink); }
+  nav svg { width:26px; height:26px; display:block; margin:0 auto 2px; }
 </style>
 </head>
 <body>
-<header>
-  <img src="hrd-logo.png" alt="Hard Rock Bet">
-  <h1>Help</h1>
-  <p>Hard Rock Bet</p>
-</header>
+<header class="bar"><span class="back" aria-hidden="true">&#8249;</span><span class="name">Hard Rock Bet</span></header>
 <main>
-  <h2>Need a hand?</h2>
-  <p class="lead">Questions about your account or the app? Chat with us in Messages.</p>
-  <a class="message-us" id="message-us" href="https://bcrw.apple.com/urn:biz:1e92b811-6840-43ee-be7c-bde8979877e2?biz-intent-id=first_deposit&amp;biz-group-id=deposit_support&amp;body=Hi">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 5h16v11H9l-5 4z"/></svg>
-    Message us
-  </a>
-  <p class="note">Demonstration page for a Messages for Business review. It opens a chat with the test business.</p>
+  <div class="head">
+    <div>
+      <h1>My Account</h1>
+      <div class="by">Hard Rock Bet player</div>
+      <div class="status">Verified &#10003;</div>
+    </div>
+    <div class="avatar" aria-hidden="true">HR</div>
+  </div>
+  <p class="blurb">Your profile, preferences and Responsible Gaming limits, all in one place.</p>
+  <h2>Member rating</h2>
+  <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;<span>(Gold)</span></div>
+  <h2>Details:</h2>
+  <div class="fine">Email: player@example.com<br>State: New Jersey<br>Notifications: on<br>Two-step sign-in: on</div>
+  <h2>Limits:</h2>
+  <div class="fine">Responsible Gaming limits can be set or changed any time.</div>
+  <span class="dark">Account settings</span>
+  <section class="questions">
+    <b>Got questions?</b>
+    <p>We can help. Message now with our support team.</p>
+    <a id="message-us" href="https://bcrw.apple.com/urn:biz:1e92b811-6840-43ee-be7c-bde8979877e2?biz-intent-id=first_deposit&amp;biz-group-id=deposit_support&amp;body=Hi" aria-label="Message Us"><img src="message-us-button.svg" alt="Message Us"></a>
+  </section>
 </main>
+<nav aria-hidden="true">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 18h3V10H4zM10.5 18h3V6h-3zM17 18h3v-5h-3z"/></svg>Activity</div>
+  <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>Account</div>
+</nav>
 </body>
 </html>
