@@ -4,48 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hard Rock Bet</title>
-<!-- J1 entry page (design 03/12): the in-app onboarding error with Apple's Message Us button.
-     The link opens the test sender's thread with the Intent ID and the pre-filled message. -->
+<!-- J1 entry page (design 03/12): an in-app onboarding error with Apple's Message Us button, in a neutral
+     app shell (no brand colours, the logo a grey placeholder). The link opens the test sender's thread
+     with the Intent ID and the pre-filled message. -->
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
+  :root { color-scheme: light; --ink:#1C1C1E; --muted:#6C6C70; --line:#E5E5EA; --ph:#D1D1D6; }
+  * { box-sizing:border-box; }
   html, body { margin:0; height:100%; }
-  body { font:17px/1.35 -apple-system, "SF Pro Text", system-ui, sans-serif; color:#000; background:#F2F2F7;
+  body { font:16px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif; color:var(--ink); background:#F2F2F7;
          display:flex; flex-direction:column; }
-  nav { position:relative; height:44px; margin-top:env(safe-area-inset-top); display:flex; align-items:center; justify-content:center; }
-  nav .back { position:absolute; left:12px; top:2px; font-size:34px; font-weight:300; color:#007AFF; line-height:1; }
-  nav .title { font-size:17px; font-weight:600; }
-  main { flex:1; display:flex; flex-direction:column; padding:8px 20px 0; }
-  .logo { width:120px; height:32px; border-radius:6px; background:#D1D1D6; margin:8px auto 18px; }
-  .step { margin:0 0 14px; font-size:13px; color:#8E8E93; }
-  .card { background:#FFF; border-radius:14px; padding:18px 16px; text-align:center; }
-  .icon { display:inline-flex; width:36px; height:36px; border-radius:50%; background:#FF3B30; color:#FFF;
-          font-weight:700; font-size:20px; align-items:center; justify-content:center; }
-  .card h1 { font-size:17px; font-weight:600; margin:10px 0 6px; }
-  .card p { font-size:15px; color:#3C3C43; margin:0; }
-  .primary { display:block; margin:20px 0 0; height:50px; line-height:50px; border-radius:12px; background:#007AFF;
+  header { background:#FFF; border-bottom:0.5px solid var(--line); padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+           display:flex; align-items:center; gap:10px; }
+  .mark { width:30px; height:30px; border-radius:8px; background:var(--ph); flex:none; }
+  .app { font-weight:700; font-size:17px; }
+  .me { margin-left:auto; width:30px; height:30px; border-radius:50%; background:#E5E5EA; }
+  main { flex:1; overflow:auto; padding:18px 16px 20px; }
+  .crumb { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:15px; }
+  .crumb b { color:#000; font-size:28px; font-weight:700; display:block; margin:2px 0 12px; }
+  .steps { display:flex; gap:6px; margin-bottom:6px; }
+  .steps i { flex:1; height:4px; border-radius:2px; background:var(--line); }
+  .steps i.on { background:var(--ink); }
+  .stepname { font-size:13px; color:var(--muted); margin:0 0 16px; }
+  .card { background:#FFF; border-radius:16px; padding:20px 18px; text-align:center; }
+  .icon { display:inline-flex; width:44px; height:44px; border-radius:50%; background:#F2F2F7; color:var(--ink);
+          font-weight:700; font-size:22px; align-items:center; justify-content:center; border:2px solid var(--ink); }
+  .card h1 { font-size:19px; font-weight:600; margin:12px 0 6px; }
+  .card p { font-size:15px; color:var(--muted); margin:0; }
+  .primary { display:block; margin:18px 0 0; height:50px; line-height:50px; border-radius:12px; background:var(--ink);
              color:#FFF; text-align:center; font-weight:600; font-size:17px; }
-  .help { margin-top:auto; padding:24px 0 calc(env(safe-area-inset-bottom) + 28px); text-align:center; }
-  .help p { font-size:15px; color:#3C3C43; margin:0 0 12px; }
+  .help { margin-top:14px; background:#FFF; border-radius:16px; padding:16px 18px 18px; text-align:center; }
+  .help b { display:block; font-size:16px; margin-bottom:2px; }
+  .help p { font-size:14px; color:var(--muted); margin:0 0 12px; }
   .help a { display:inline-block; line-height:0; }
-  .help img { width:200px; height:auto; }
+  .help img { height:46px; width:auto; }
+  nav { background:#FFF; border-top:0.5px solid var(--line); display:flex; justify-content:space-around;
+        padding:8px 0 calc(env(safe-area-inset-bottom) + 6px); }
+  nav div { text-align:center; font-size:11px; color:#8E8E93; }
+  nav div.on { color:var(--ink); }
+  nav svg { width:26px; height:26px; display:block; margin:0 auto 2px; }
 </style>
 </head>
 <body>
-<nav><span class="back" aria-hidden="true">&#8249;</span><span class="title">Deposit</span></nav>
+<header><span class="mark" aria-hidden="true"></span><span class="app">Hard Rock Bet</span><span class="me" aria-hidden="true"></span></header>
 <main>
-  <div class="logo" aria-hidden="true"></div>
-  <p class="step">Step 3 of 3 - First deposit</p>
+  <div class="crumb"><div>Step 3 of 3<b>Deposit</b></div></div>
+  <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <p class="stepname">First deposit</p>
   <section class="card">
     <span class="icon" aria-hidden="true">!</span>
     <h1>Your deposit didn&#x27;t go through</h1>
     <p>We couldn&#x27;t complete your first deposit. No money was taken.</p>
+    <span class="primary" aria-hidden="true">Try again</span>
   </section>
-  <span class="primary" aria-hidden="true">Try again</span>
-  <div class="help">
-    <p>Need help? Chat with us in Messages.</p>
+  <section class="help">
+    <b>Need help?</b>
+    <p>Chat with us in Messages.</p>
     <a id="message-us" href="https://bcrw.apple.com/urn:biz:1e92b811-6840-43ee-be7c-bde8979877e2?biz-intent-id=first_deposit_failed&amp;biz-group-id=deposit_support&amp;body=My%20first%20deposit%20didn%27t%20go%20through." aria-label="Message Us"><img src="message-us-button.svg" alt="Message Us"></a>
-  </div>
+  </section>
 </main>
+<nav aria-hidden="true"><div class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg>Wallet</div><div class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>Account</div></nav>
 </body>
 </html>
